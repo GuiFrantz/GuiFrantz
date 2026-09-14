@@ -12,25 +12,27 @@
 
     function roleEntry({ role, company, period, link, description }) {
         return `
-        <a class="entry" href="${link}" target="_blank" rel="noopener" data-reveal>
+        <article class="entry" data-reveal>
             <div class="entry-head">
                 <p class="entry-title">${role}</p>
                 <p class="entry-meta">${period}</p>
             </div>
             <span class="entry-company link">${company}</span>
             ${description ? `<p class="entry-desc">${description}</p>` : ""}
-        </a>`;
+            <a class="entry-cover" href="${link}" target="_blank" rel="noopener" aria-label="${role} at ${company}"></a>
+        </article>`;
     }
 
     function projectEntry({ name, description, link, linkLabel }) {
         return `
-        <a class="entry" href="${link}" target="_blank" rel="noopener" data-reveal>
+        <article class="entry" data-reveal>
             <div class="entry-head">
                 <p class="entry-title">${name}</p>
                 <span class="entry-link link">${linkLabel || "GitHub"}</span>
             </div>
             ${description ? `<p class="entry-desc">${description}</p>` : ""}
-        </a>`;
+            <a class="entry-cover" href="${link}" target="_blank" rel="noopener" aria-label="${name} project link"></a>
+        </article>`;
     }
 
     function render() {

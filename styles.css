@@ -241,8 +241,17 @@ h1 {
 }
 
 .entry {
+    position: relative;
     display: block;
     color: inherit;
+}
+
+/* Full-card click target. Kept as a separate overlay (rather than wrapping
+   the whole entry in <a>) so reader-mode/Readability-style extractors don't
+   see a near-100%-link-density block and strip the section as boilerplate. */
+.entry-cover {
+    position: absolute;
+    inset: 0;
 }
 
 .entry:hover {
@@ -399,7 +408,7 @@ h1 {
 /* Touch devices: hover affordances never fire, so links need to look like
    links up front, and taps need visible acknowledgement */
 @media (hover: none) {
-    .entry {
+    .entry-cover {
         -webkit-tap-highlight-color: transparent;
     }
 
