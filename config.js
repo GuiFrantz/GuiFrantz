@@ -1,6 +1,6 @@
 const CONFIG = {
     name: "Guilherme Frantz",
-    titles: ["Software", "Android"],
+    titles: ["Software", "Mobile"],
     titleSuffix: "Engineer",
     location: "based in Lisbon",
     education: "BSc in Computer Engineering",
