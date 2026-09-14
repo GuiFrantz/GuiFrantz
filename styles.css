@@ -1,23 +1,15 @@
 :root {
-    --bg: #0f0f0f;
-    --surface: #181818;
-    --surface-hover: #1e1e1e;
-    --surface-raised: #232323;
-    --fg: #e8e8e8;
+    --bg: #121212;
+    --fg: #e4e4e4;
     --accent: #e0b25c;
-    --accent-soft: rgba(224, 178, 92, 0.12);
-    --text-soft: #b9b9b9;
+    --text-soft: #a9a9a9;
     --text-muted: #a3a3a3;
     --text-dim: #7d7d7d;
     --text-faint: #6e6e6e;
-    --hairline: rgba(255, 255, 255, 0.06);
+    --hairline: #2a2a2a;
     --font-display: Quicksand, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-body: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    /* Grouped cards: outer corners round big, inner corners stay tight */
-    --r-lg: 22px;
-    --r-sm: 6px;
-    --group-gap: 3px;
-    --card-pad: 1.35rem;
+    --header-h: 3.5rem;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.18, 1);
 }
@@ -66,21 +58,25 @@ a {
     text-decoration: none;
 }
 
+a:hover {
+    color: var(--accent);
+}
+
 p {
     margin: 0;
 }
 
 .container {
     width: 100%;
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 0 1.25rem;
+    padding: 0 1.5rem;
 }
 
-.icon {
-    width: 1em;
-    height: 1em;
-    flex: none;
+/* Underline that grows from the left on hover */
+.link {
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 0% 1.5px;
+    transition: background-size 0.35s ease, color 0.25s ease;
 }
 
 /* Intro loader */
@@ -120,32 +116,28 @@ body.is-ready .loader-name span {
     transform: translateY(0);
 }
 
-/* Header: sits flat at the top, then lifts into a floating bar on scroll */
+/* Sticky header */
 
 .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    padding-top: 0.75rem;
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
 }
 
-.header-bar {
+.site-header.is-scrolled {
+    border-bottom-color: var(--hairline);
+}
+
+.header-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 3.25rem;
-    padding: 0 0.5rem 0 var(--card-pad);
-    border: 1px solid transparent;
-    border-radius: 999px;
-    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.site-header.is-scrolled .header-bar {
-    background: rgba(24, 24, 24, 0.78);
-    border-color: var(--hairline);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    height: var(--header-h);
 }
 
 .site-name {
@@ -157,90 +149,33 @@ body.is-ready .loader-name span {
 .socials {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 1.5rem;
 }
 
-.pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    height: 2.25rem;
-    padding: 0 0.9rem;
-    border-radius: 999px;
-    background: var(--surface);
+.socials .link {
     font-weight: 500;
-    font-size: 0.9rem;
-    color: var(--text-soft);
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
-}
-
-.pill .icon {
     font-size: 0.95rem;
+    padding: 0.4rem 0;
+    background-position: 0 85%;
+    background-size: 0% 2px;
 }
 
-/* Cards */
-
-.card {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--surface);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
-    /* Each corner reads from its own variable so group rules can set them
-       independently, and hover can soften every tight corner at once */
-    --tl: var(--r-sm);
-    --tr: var(--r-sm);
-    --br: var(--r-sm);
-    --bl: var(--r-sm);
-    border-radius: var(--tl) var(--tr) var(--br) var(--bl);
-    transition: background-color 0.3s ease, border-radius 0.35s var(--ease-out), transform 0.35s var(--ease-out);
-}
-
-/* Pointer-following glow; --mx/--my are set from render.js */
-.card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(224, 178, 92, 0.07), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
+.socials .link:hover {
+    background-size: 100% 2px;
 }
 
 /* Hero */
 
 .hero {
-    padding: 2rem 0 0;
-}
-
-.hero-card {
-    --tl: var(--r-lg);
-    --tr: var(--r-lg);
-    --br: var(--r-lg);
-    --bl: var(--r-lg);
-    padding: 3.25rem var(--card-pad) 2rem;
-}
-
-/* Static warm light in the corner so the hero never reads as an empty box */
-.hero-card::after {
-    content: "";
-    position: absolute;
-    top: -40%;
-    right: -15%;
-    width: 60%;
-    aspect-ratio: 1;
-    z-index: -1;
-    background: radial-gradient(closest-side, rgba(224, 178, 92, 0.13), transparent);
-    pointer-events: none;
+    padding: 4.5rem 0 1rem;
 }
 
 h1 {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    line-height: 1.2;
+    font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+    line-height: 1.25;
     letter-spacing: -0.01em;
 }
 
@@ -252,7 +187,6 @@ h1 {
 
 .title-text {
     display: inline-block;
-    color: var(--accent);
     transition: opacity 0.15s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
@@ -278,102 +212,37 @@ h1 {
 
 /* Sections */
 
+/* Section boundary must read stronger than the 3.5rem gap between entries,
+   so: hairline rule + roughly double that space around it */
 .panel {
-    margin-top: 2.75rem;
-}
-
-.section-head {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0 var(--card-pad) 0.85rem;
+    margin-top: 3.25rem;
+    padding-top: 2.75rem;
+    border-top: 1px solid var(--hairline);
 }
 
 .section-title {
     margin: 0;
+    padding-bottom: 0.5rem;
     font-family: var(--font-display);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.18em;
     color: var(--accent);
 }
 
-.section-count {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.35rem;
-    height: 1.35rem;
-    padding: 0 0.35rem;
-    border-radius: 999px;
-    background: var(--surface);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-dim);
-}
-
-/* Grouped list: first and last cards get the big outer corners */
-
-.stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--group-gap);
-}
-
-.stack > .card:first-child {
-    --tl: var(--r-lg);
-    --tr: var(--r-lg);
-}
-
-.stack > .card:last-child {
-    --bl: var(--r-lg);
-    --br: var(--r-lg);
-}
-
-/* Tiles: a 2-column version of the same idea — only the grid's four outer
-   corners round big. An odd last tile spans the row and takes both bottoms. */
-
-.tiles {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--group-gap);
-}
-
-@media (min-width: 601px) {
-    .tiles > .card:first-child {
-        --tl: var(--r-lg);
-    }
-
-    .tiles > .card:nth-child(2) {
-        --tr: var(--r-lg);
-    }
-
-    .tiles > .card:nth-last-child(2):nth-child(odd) {
-        --bl: var(--r-lg);
-    }
-
-    .tiles > .card:last-child:nth-child(even) {
-        --br: var(--r-lg);
-    }
-
-    .tiles > .card:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-        --bl: var(--r-lg);
-        --br: var(--r-lg);
-    }
-
-    .tiles > .card:only-child {
-        --tr: var(--r-lg);
-    }
-}
-
 /* Entries */
 
+.entries {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    padding-top: 1rem;
+}
+
 .entry {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    padding: 1.2rem var(--card-pad) 1.3rem;
+    position: relative;
+    display: block;
     color: inherit;
 }
 
@@ -383,168 +252,69 @@ h1 {
 .entry-cover {
     position: absolute;
     inset: 0;
-    border-radius: inherit;
 }
 
-.entry-cover:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+.entry:hover {
+    color: var(--fg);
 }
 
-.monogram {
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    margin-top: 0.1rem;
-    border-radius: 12px;
-    background: var(--accent-soft);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.1rem;
+.entry:hover .link {
+    background-size: 100% 1.5px;
     color: var(--accent);
-    transition: transform 0.35s var(--ease-out);
 }
 
 .entry-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.25rem 1rem;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
 }
 
 .entry-title {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.2rem;
-    line-height: 1.35;
+    font-size: 1.4rem;
 }
 
-.chip {
-    flex: none;
-    margin-top: 0.1rem;
-    padding: 0.1rem 0.6rem;
-    border-radius: 999px;
-    background: var(--surface-raised);
-    font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
+.entry-meta {
     color: var(--text-dim);
 }
 
 .entry-company {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-    margin-top: 0.15rem;
+    display: inline-block;
+    margin-top: 0.2rem;
+    padding: 0.3rem 0;
     font-weight: 500;
-    font-size: 0.95rem;
-    color: var(--text-soft);
-    transition: color 0.25s ease;
+    color: #b9b9b9;
 }
 
-.icon-arrow {
-    transition: transform 0.35s var(--ease-out);
+.entry-link {
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+    color: var(--text-dim);
 }
 
 .entry-desc {
-    margin-top: 0.5rem;
-    max-width: 58ch;
-    font-size: 0.95rem;
+    margin-top: 0.7rem;
+    max-width: 54ch;
     color: var(--text-muted);
 }
 
-/* Project tiles */
-
-/* .card.tile so the mobile .entry gap can't re-open space between rows */
-.card.tile {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    min-height: 12rem;
-}
-
-.tile-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-}
-
-.tile-arrow {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 999px;
-    background: var(--surface-raised);
-    color: var(--text-dim);
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.tile .entry-desc {
-    margin-bottom: 1.25rem;
-}
-
-.tile-foot {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: auto;
-    font-size: 0.8rem;
-    color: var(--text-faint);
-    overflow-wrap: anywhere;
-}
-
-/* Hover (mouse only) */
-
-@media (hover: hover) {
-    .pill:hover {
-        background: var(--surface-raised);
-        color: var(--fg);
-    }
-
-    .card.entry:hover {
-        --r-sm: 12px;
-        background: var(--surface-hover);
-    }
-
-    .card:hover::before {
-        opacity: 1;
-    }
-
-    .entry:hover .entry-company {
-        color: var(--accent);
-    }
-
-    .entry:hover .icon-arrow {
-        transform: translate(2px, -2px);
-    }
-
-    .entry:hover .monogram {
-        transform: rotate(-6deg) scale(1.05);
-    }
-
-    .tile:hover .tile-arrow {
-        background: var(--accent);
-        color: var(--bg);
-    }
-}
-
-.card.entry:active {
-    transform: scale(0.99);
+.entry-head + .entry-desc {
+    margin-top: 0.6rem;
 }
 
 /* Footer */
 
 .footer {
-    padding: 3.5rem 1.25rem 2.5rem;
+    padding: 4rem 1.5rem 3rem;
     text-align: center;
 }
 
 .footer p {
     color: #666;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
 }
 
 .footer-sep {
@@ -557,8 +327,7 @@ h1 {
 .js [data-reveal] {
     opacity: 0;
     transform: translateY(16px);
-    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out),
-        background-color 0.3s ease, border-radius 0.35s var(--ease-out);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
 .js [data-reveal].is-visible {
@@ -567,22 +336,8 @@ h1 {
 }
 
 @media (max-width: 600px) {
-    :root {
-        --r-lg: 20px;
-        --card-pad: 1.1rem;
-    }
-
-    .container {
-        padding: 0 0.75rem;
-    }
-
     .hero {
-        padding-top: 1.25rem;
-    }
-
-    .hero-card {
-        padding-top: 2.5rem;
-        padding-bottom: 1.6rem;
+        padding-top: 3rem;
     }
 
     /* Meta line splits into two quiet lines instead of wrapping mid-phrase */
@@ -603,57 +358,22 @@ h1 {
         display: none;
     }
 
-    /* Header pills drop to icons only */
-    .pill {
-        width: 2.25rem;
-        padding: 0;
-        justify-content: center;
+    .socials {
+        gap: 1.25rem;
     }
 
-    .pill span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-
+    /* Entry gap shrinks to 2.5rem here, so the section boundary shrinks with it */
     .panel {
         margin-top: 2.25rem;
+        padding-top: 2rem;
     }
 
-    /* Tiles collapse into the same single-column grouped list as experience */
-    .tiles {
-        grid-template-columns: minmax(0, 1fr);
+    .entries {
+        gap: 2.5rem;
     }
 
-    .tiles > .card:first-child {
-        --tl: var(--r-lg);
-        --tr: var(--r-lg);
-    }
-
-    .tiles > .card:last-child {
-        --bl: var(--r-lg);
-        --br: var(--r-lg);
-    }
-
-    .card.tile {
-        min-height: 0;
-    }
-
+    /* Stack entries: title, company/link, dates, description */
     .entry {
-        gap: 0.85rem;
-    }
-
-    .monogram {
-        width: 2.2rem;
-        height: 2.2rem;
-        border-radius: 10px;
-        font-size: 1rem;
-    }
-
-    /* Stack entries: title, company, dates, description */
-    .entry-body {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -664,38 +384,41 @@ h1 {
     }
 
     .entry-title {
-        font-size: 1.1rem;
-    }
-
-    .entry-body .entry-title {
         order: 1;
+        font-size: 1.25rem;
     }
 
-    .entry-body .entry-company {
+    .entry-company,
+    .entry-link {
         order: 2;
     }
 
-    .entry-body .chip {
+    .entry-meta {
         order: 3;
-        margin-top: 0.4rem;
+        margin-top: -0.1rem;
+        font-size: 0.85rem;
     }
 
-    .entry-body .entry-desc {
+    .entry-desc {
         order: 4;
+        margin-top: 0.6rem;
     }
 }
 
-/* Touch devices: taps need visible acknowledgement */
+/* Touch devices: hover affordances never fire, so links need to look like
+   links up front, and taps need visible acknowledgement */
 @media (hover: none) {
     .entry-cover {
         -webkit-tap-highlight-color: transparent;
     }
 
-    .card.entry:active {
-        background: var(--surface-hover);
+    .entry-company,
+    .entry-link {
+        background-size: 100% 1.5px;
     }
 
-    .entry:active .entry-company {
+    .entry:active .entry-title,
+    .entry:active .link {
         color: var(--accent);
     }
 }
@@ -716,14 +439,7 @@ h1 {
     }
 
     .title-word,
-    .title-text,
-    .card,
-    .monogram,
-    .icon-arrow {
+    .title-text {
         transition: none;
-    }
-
-    .card.entry:active {
-        transform: none;
     }
 }

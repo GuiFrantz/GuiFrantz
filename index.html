@@ -18,45 +18,35 @@
     </div>
 
     <header class="site-header">
-        <div class="container">
-            <div class="header-bar">
-                <p class="site-name" id="siteName"></p>
-                <nav class="socials" id="socials"></nav>
-            </div>
+        <div class="container header-inner">
+            <p class="site-name" id="siteName"></p>
+            <nav class="socials" id="socials"></nav>
         </div>
     </header>
 
     <main>
         <section class="hero">
             <div class="container">
-                <div class="card hero-card" data-reveal>
-                    <h1 id="title"></h1>
-                    <p class="hero-meta">
-                        <span id="education"></span>
-                        <span class="hero-sep" aria-hidden="true">·</span>
-                        <span class="hero-loc" id="location"></span>
-                    </p>
-                </div>
+                <h1 id="title" data-reveal></h1>
+                <p class="hero-meta" data-reveal>
+                    <span id="education"></span>
+                    <span class="hero-sep" aria-hidden="true">·</span>
+                    <span class="hero-loc" id="location"></span>
+                </p>
             </div>
         </section>
 
         <section class="panel">
             <div class="container">
-                <div class="section-head" data-reveal>
-                    <h2 class="section-title">Experience</h2>
-                    <span class="section-count" id="experienceCount"></span>
-                </div>
-                <div class="stack" id="experience"></div>
+                <h2 class="section-title" data-reveal>Experience</h2>
+                <div class="entries" id="experience"></div>
             </div>
         </section>
 
         <section class="panel">
             <div class="container">
-                <div class="section-head" data-reveal>
-                    <h2 class="section-title">Projects</h2>
-                    <span class="section-count" id="projectsCount"></span>
-                </div>
-                <div class="tiles" id="projects"></div>
+                <h2 class="section-title" data-reveal>Projects</h2>
+                <div class="entries" id="projects"></div>
             </div>
         </section>
     </main>
