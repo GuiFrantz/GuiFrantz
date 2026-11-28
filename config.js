@@ -12,14 +12,14 @@ const CONFIG = {
         {
             role: "Software Engineer",
             company: "Quidgest",
-            period: "since oct'26",
+            period: "oct'26 - now",
             link: "https://quidgest.com",
             description: "Developing Health Tech management solutions"
         },
         {
             role: "Android Engineer Trainee",
             company: "Sword Health",
-            period: "sep'25 -> sep'26",
+            period: "sep'25 - sep'26",
             link: "https://swordhealth.com",
             description: "Building a large-scale production Android app within Bloom, AI Women’s Health"
         },

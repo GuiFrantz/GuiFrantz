@@ -14,10 +14,12 @@
         return `
         <article class="entry" data-reveal>
             <div class="entry-head">
-                <p class="entry-title">${role}</p>
+                <div class="entry-role">
+                    <p class="entry-title">${role}</p>
+                    <span class="entry-company link">@ ${company}</span>
+                </div>
                 <p class="entry-meta">${period}</p>
             </div>
-            <span class="entry-company link">${company}</span>
             ${description ? `<p class="entry-desc">${description}</p>` : ""}
             <a class="entry-cover" href="${link}" target="_blank" rel="noopener" aria-label="${role} at ${company}"></a>
         </article>`;

@@ -255,6 +255,13 @@ h1 {
     gap: 0.2rem 1rem;
 }
 
+.entry-role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+}
+
 .entry-title {
     font-family: var(--font-display);
     font-weight: 600;
@@ -267,7 +274,6 @@ h1 {
 
 .entry-company {
     display: inline-block;
-    margin-top: 0.2rem;
     padding: 0.3rem 0;
     font-weight: 500;
     color: #b9b9b9;
@@ -365,6 +371,10 @@ h1 {
 
     .entry-head {
         display: contents;
+    }
+
+    .entry-role {
+        order: 1;
     }
 
     .entry-title {
