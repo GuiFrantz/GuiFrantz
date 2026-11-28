@@ -1,7 +1,6 @@
 const CONFIG = {
     name: "Guilherme Frantz",
-    titles: ["Software", "Mobile"],
-    titleSuffix: "Engineer",
+    title: "Software Engineer",
     location: "based in Lisbon",
     education: "BSc in Computer Engineering",
     footerNote: "made in Rio, based in Lisbon",
@@ -13,7 +12,7 @@ const CONFIG = {
         {
             role: "Software Engineer",
             company: "Quidgest",
-            period: "oct'26 -> ...",
+            period: "since oct'26",
             link: "https://quidgest.com",
             description: "Developing Health Tech management solutions"
         },
