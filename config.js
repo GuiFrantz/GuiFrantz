@@ -17,7 +17,7 @@ const CONFIG = {
             description: "Developing Health Tech management solutions"
         },
         {
-            role: "Android Engineer Trainee",
+            role: "Software Engineer Intern - Mobile",
             company: "Sword Health",
             period: "sep'25 - sep'26",
             link: "https://swordhealth.com",
