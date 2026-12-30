@@ -1,18 +1,29 @@
 :root {
     --bg: #121212;
-    --fg: #e4e4e4;
+    --surface: #1a1a1a;
+    --surface-hover: #222222;
+    --fg: #eaeaea;
     --accent: #e0b25c;
-    --text-soft: #a9a9a9;
+    --accent-hover: #ebc172;
+    --accent-ink: #14110b;
     --text-muted: #a3a3a3;
-    --text-dim: #7d7d7d;
-    --text-faint: #6e6e6e;
-    --hairline: #2a2a2a;
+    --text-dim: #737373;
+    --text-faint: #5f5f5f;
+    --hairline: #262626;
+    --badge-bg: #f4f4f4;
+
+    /* Company accents */
+    --quidgest-color: #0b84cc;
+    --sword-a: #f0656a;
+    --sword-b: #5a82d6;
+    --promptly-color: #3a8b74;
+
     --font-display: Quicksand, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-body: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --header-h: 3.5rem;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.18, 1);
 }
+
+/* Base */
 
 *,
 *::before,
@@ -20,10 +31,8 @@
     box-sizing: border-box;
 }
 
-/* Reserve the scrollbar's space even while .is-loading hides it, so the
-   centered loader name doesn't shift when the scrollbar pops back in */
 html {
-    scrollbar-gutter: stable;
+    background: var(--bg);
 }
 
 body {
@@ -31,404 +40,389 @@ body {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: var(--bg);
+    align-items: center;
+    padding: clamp(2.5rem, 7vh, 4.5rem) clamp(1.1rem, 5vw, 2.5rem) 1.75rem;
+    gap: clamp(2.25rem, 6vh, 3.5rem);
+    background:
+        radial-gradient(min(680px, 90vw) min(460px, 70vh) at 50% 34%, rgba(224, 178, 92, 0.055), transparent 72%),
+        var(--bg);
     color: var(--fg);
     font-family: var(--font-body);
-    line-height: 1.6;
+    line-height: 1.45;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
-/* Footer stays at the viewport bottom even when content is short */
-main {
-    flex: 1;
-}
-
-body.is-loading {
-    overflow: hidden;
-}
-
 ::selection {
     background: var(--accent);
-    color: var(--bg);
+    color: var(--accent-ink);
 }
 
 a {
-    color: var(--fg);
+    color: inherit;
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
-a:hover {
-    color: var(--accent);
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
+h1,
+h2,
 p {
     margin: 0;
-}
-
-.container {
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-}
-
-/* Underline that grows from the left on hover */
-.link {
-    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 0% 1.5px;
-    transition: background-size 0.35s ease, color 0.25s ease;
-}
-
-/* Intro loader */
-
-.loader {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    background: var(--bg);
-    transition: transform 0.55s var(--ease-in-out), visibility 0s 0.55s;
-}
-
-body.is-loaded .loader {
-    transform: translateY(-100%);
-    visibility: hidden;
-}
-
-.loader-name {
-    display: block;
-    overflow: hidden;
-}
-
-.loader-name span {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.8rem, 5vw, 2.8rem);
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    transform: translateY(120%);
-    transition: transform 0.55s var(--ease-out) 0.05s;
-}
-
-body.is-ready .loader-name span {
-    transform: translateY(0);
-}
-
-/* Sticky header */
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(18, 18, 18, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s ease;
-}
-
-.site-header.is-scrolled {
-    border-bottom-color: var(--hairline);
-}
-
-.header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: var(--header-h);
-}
-
-.site-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
-
-.socials {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-}
-
-.socials .link {
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.4rem 0;
-    background-position: 0 85%;
-    background-size: 0% 2px;
-}
-
-.socials .link:hover {
-    background-size: 100% 2px;
 }
 
 /* Hero */
 
 .hero {
-    padding: 4.5rem 0 1rem;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 38rem;
+    text-align: center;
 }
 
-h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.7rem, 4.5vw, 2.4rem);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-}
-
-.hero-meta {
-    margin-top: 0.9rem;
-    font-size: 0.95rem;
-    color: var(--text-muted);
-}
-
-.hero-sep {
-    margin: 0 0.35rem;
-    color: var(--accent);
-}
-
-.hero-loc {
-    color: var(--text-faint);
-}
-
-/* Sections */
-
-/* Section boundary must read stronger than the 3.5rem gap between entries,
-   so: hairline rule + roughly double that space around it */
-.panel {
-    margin-top: 3.25rem;
-    padding-top: 2.75rem;
-    border-top: 1px solid var(--hairline);
-}
-
-.section-title {
-    margin: 0;
-    padding-bottom: 0.5rem;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-}
-
-/* Entries */
-
-.entries {
+.hero-inner {
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
-    padding-top: 1rem;
+    align-items: center;
+    width: 100%;
 }
 
-.entry {
-    position: relative;
-    display: block;
-    color: inherit;
-}
-
-/* Full-card click target. Kept as a separate overlay (rather than wrapping
-   the whole entry in <a>) so reader-mode/Readability-style extractors don't
-   see a near-100%-link-density block and strip the section as boilerplate. */
-.entry-cover {
-    position: absolute;
-    inset: 0;
-}
-
-.entry:hover {
-    color: var(--fg);
-}
-
-.entry:hover .link {
-    background-size: 100% 1.5px;
-    color: var(--accent);
-}
-
-.entry-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.2rem 1rem;
-}
-
-.entry-role {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 0.6rem;
-}
-
-.entry-title {
+.name {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.4rem;
+    font-weight: 700;
+    font-size: clamp(1.95rem, 6.2vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
 }
 
-.entry-meta {
-    color: var(--text-dim);
-}
-
-.entry-company {
-    display: inline-block;
-    padding: 0.3rem 0;
-    font-weight: 500;
-    color: #b9b9b9;
-}
-
-.entry-link {
-    padding: 0.3rem 0;
-    font-size: 0.95rem;
-    color: var(--text-dim);
-}
-
-.entry-desc {
-    margin-top: 0.7rem;
-    max-width: 54ch;
+.subtitle {
+    margin-top: 0.75rem;
+    font-size: clamp(0.92rem, 2.2vw, 1.05rem);
     color: var(--text-muted);
 }
 
-.entry-head + .entry-desc {
-    margin-top: 0.6rem;
+.subtitle .highlight {
+    color: var(--fg);
+    font-weight: 500;
+}
+
+.sep {
+    margin: 0 0.45rem;
+    color: var(--accent);
+}
+
+/* Social buttons */
+
+.actions {
+    margin-top: clamp(1.75rem, 4vh, 2.35rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.1rem;
+    min-width: 9.75rem;
+    padding: 0.78rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.98rem;
+    letter-spacing: 0.005em;
+    transition: transform 0.2s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.btn-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+}
+
+.btn-arrow {
+    font-size: 0.95rem;
+    opacity: 0.65;
+    transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+        background: var(--surface-hover);
+        border-color: #3d3d3d;
+        transform: translateY(-2px);
+    }
+
+    .btn-accent:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+    }
+
+    .btn:hover .btn-arrow {
+        opacity: 1;
+        transform: translate(2px, -2px);
+    }
+}
+
+/* My path */
+
+.path {
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.95rem;
+}
+
+.path-label {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    padding-left: calc(4px + 0.95rem);
+}
+
+.path-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.path-item {
+    display: grid;
+    grid-template-columns: 4px minmax(0, 1fr);
+    column-gap: 0.95rem;
+    align-items: center;
+}
+
+.path-bar {
+    width: 4px;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--hairline);
+}
+
+.path-item[data-company="quidgest"] .path-bar {
+    background: linear-gradient(180deg, var(--accent), var(--quidgest-color));
+    box-shadow: 0 0 12px rgba(224, 178, 92, 0.35);
+}
+
+.path-item[data-company="sword"] .path-bar {
+    background: linear-gradient(180deg, var(--sword-a), var(--sword-b));
+}
+
+.path-item[data-company="promptly"] .path-bar {
+    background: var(--promptly-color);
+}
+
+.path-item.is-edu .path-company {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.path-item.is-edu .path-link {
+    min-height: 2rem;
+    cursor: default;
+}
+
+.path-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 0.25rem 0.55rem 0.25rem 0.25rem;
+    border-radius: 11px;
+    min-height: 44px;
+    transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.path-logo {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 9px;
+    background: var(--badge-bg);
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+    transition: transform 0.2s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.path-logo img {
+    width: 1.3rem;
+    height: 1.3rem;
+    object-fit: contain;
+    display: block;
+}
+
+.path-item.is-current .path-logo {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 11px;
+    border-color: var(--accent);
+    box-shadow:
+        0 0 0 3px rgba(224, 178, 92, 0.2),
+        0 0 20px rgba(224, 178, 92, 0.28);
+}
+
+.path-item.is-current .path-logo img {
+    width: 1.55rem;
+    height: 1.55rem;
+}
+
+.path-item.is-current .path-company {
+    font-size: 1.06rem;
+    font-weight: 600;
+}
+
+.path-item.is-current .path-title {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.path-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.path-company {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--fg);
+    line-height: 1.25;
+    transition: color 0.2s ease;
+}
+
+.path-badge {
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    padding: 0.08rem 0.36rem;
+    border-radius: 999px;
+    border: 1px solid rgba(224, 178, 92, 0.4);
+    line-height: 1.25;
+}
+
+.path-title {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.3;
+}
+
+.path-sub {
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    line-height: 1.3;
+}
+
+a.path-link:active {
+    transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.path-link:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    a.path-link:hover .path-company {
+        color: var(--accent);
+    }
+
+    a.path-link:hover .path-logo {
+        transform: translateX(2px);
+    }
 }
 
 /* Footer */
 
 .footer {
-    padding: 4rem 1.5rem 3rem;
+    color: var(--text-dim);
+    font-size: 0.8rem;
     text-align: center;
 }
 
-.footer p {
-    color: #666;
-    font-size: 0.9rem;
-}
+/* Responsive */
 
-.footer-sep {
-    margin: 0 0.35rem;
-    color: var(--accent);
-}
-
-/* Scroll reveal — only hidden once JS is running, so no-JS still shows everything */
-
-.js [data-reveal] {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-}
-
-.js [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
-}
-
-@media (max-width: 600px) {
-    .hero {
-        padding-top: 3rem;
-    }
-
-    /* Meta line splits into two quiet lines instead of wrapping mid-phrase */
-    .hero-meta span {
-        display: block;
-    }
-
-    .hero-meta .hero-sep {
-        display: none;
-    }
-
-    /* Footer splits the same way: name line, then note line */
-    .footer p span {
-        display: block;
-    }
-
-    .footer p .footer-sep {
-        display: none;
-    }
-
-    .socials {
-        gap: 1.25rem;
-    }
-
-    /* Entry gap shrinks to 2.5rem here, so the section boundary shrinks with it */
-    .panel {
-        margin-top: 2.25rem;
-        padding-top: 2rem;
-    }
-
-    .entries {
-        gap: 2.5rem;
-    }
-
-    /* Stack entries: title, company/link, dates, description */
-    .entry {
-        display: flex;
+@media (max-width: 380px) {
+    .actions {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
     }
 
-    .entry-head {
-        display: contents;
-    }
-
-    .entry-role {
-        order: 1;
-    }
-
-    .entry-title {
-        order: 1;
-        font-size: 1.25rem;
-    }
-
-    .entry-company,
-    .entry-link {
-        order: 2;
-    }
-
-    .entry-meta {
-        order: 3;
-        margin-top: -0.1rem;
-        font-size: 0.85rem;
-    }
-
-    .entry-desc {
-        order: 4;
-        margin-top: 0.6rem;
+    .btn {
+        width: 100%;
+        min-width: 0;
     }
 }
 
-/* Touch devices: hover affordances never fire, so links need to look like
-   links up front, and taps need visible acknowledgement */
-@media (hover: none) {
-    .entry-cover {
-        -webkit-tap-highlight-color: transparent;
-    }
+/* Motion */
 
-    .entry-company,
-    .entry-link {
-        background-size: 100% 1.5px;
-    }
+.reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: rise 0.45s var(--ease-out) forwards;
+    animation-delay: var(--delay, 0ms);
+}
 
-    .entry:active .entry-title,
-    .entry:active .link {
-        color: var(--accent);
+@keyframes rise {
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .loader {
-        display: none;
-    }
-
-    .loader-name span {
-        transition: none;
-    }
-
-    .js [data-reveal] {
+    .reveal {
         opacity: 1;
         transform: none;
+        animation: none;
+    }
+
+    .btn,
+    .btn-arrow,
+    .path-link,
+    .path-logo,
+    .path-company {
         transition: none;
     }
 }
