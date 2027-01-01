@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 91" fill="none">
+  <defs>
+    <linearGradient id="sword-grad" x1="4" y1="86" x2="52" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FA5763"/>
+      <stop offset="42%" stop-color="#D4607E"/>
+      <stop offset="68%" stop-color="#6B6DB0"/>
+      <stop offset="100%" stop-color="#2E93D2"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M26 0C40.083 0 51.5 11.417 51.5 25.5C51.5 39.583 40.083 51 26 51C11.917 51 0.5 39.583 0.5 25.5C0.5 11.417 11.917 0 26 0ZM26 10C17.44 10 10.5 16.94 10.5 25.5C10.5 34.06 17.44 41 26 41C34.56 41 41.5 34.06 41.5 25.5C41.5 16.94 34.56 10 26 10Z" fill="url(#sword-grad)"/>
+  <circle cx="26" cy="73" r="17" fill="url(#sword-grad)"/>
+</svg>

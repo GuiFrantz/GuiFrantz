@@ -2,111 +2,238 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gui Frantz</title>
-    <meta name="description" content="Software Engineer focused on Health Tech. Links to GitHub and LinkedIn.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Guilherme Frantz</title>
+    <meta name="description" content="Software Engineer focused on Health Tech. Direct links to GitHub, LinkedIn, and career path.">
+    <meta name="author" content="Guilherme Frantz">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0d0d0c">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Guilherme Frantz">
+    <meta property="og:description" content="Software Engineer focused on Health Tech. Direct links to GitHub, LinkedIn, and career path.">
+    <meta property="og:site_name" content="Guilherme Frantz">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Guilherme Frantz">
+    <meta name="twitter:description" content="Software Engineer focused on Health Tech. Direct links to GitHub, LinkedIn, and career path.">
+
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Non-blocking, subsetted display font (exact glyphs used only) -->
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&text=Guilherme%20Frantz&display=swap"
+        media="print"
+        onload="this.media='all'"
+    >
+    <!-- Non-blocking trimmed UI and monospace fonts -->
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+        media="print"
+        onload="this.media='all'"
+    >
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&text=Guilherme%20Frantz&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+    </noscript>
+
     <link rel="stylesheet" href="styles.css">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Guilherme Frantz",
+            "alternateName": "Gui Frantz",
+            "jobTitle": "Software Engineer",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Quidgest",
+                "url": "https://quidgest.com"
+            },
+            "knowsAbout": ["Software Engineering", "Health Tech"],
+            "sameAs": [
+                "https://github.com/GuiFrantz",
+                "https://linkedin.com/in/guilhermegfrantz"
+            ]
+        }
+    </script>
 </head>
 <body>
-    <main class="hero">
-        <div class="hero-inner reveal" style="--delay: 0ms">
-            <h1 class="name">Guilherme Frantz</h1>
-            <p class="subtitle">
-                <span class="highlight">Software Engineer</span>
-                <span class="sep" aria-hidden="true">·</span>
-                Health Tech
-            </p>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-            <nav class="actions" aria-label="Social links">
-                <a class="btn" href="https://github.com/GuiFrantz" target="_blank" rel="noopener noreferrer">
-                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
-                    </svg>
-                    <span>GitHub</span>
-                    <span class="btn-arrow" aria-hidden="true">↗</span>
-                </a>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
 
-                <a class="btn btn-accent" href="https://linkedin.com/in/guilhermegfrantz" target="_blank" rel="noopener noreferrer">
-                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
-                    </svg>
-                    <span>LinkedIn</span>
-                    <span class="btn-arrow" aria-hidden="true">↗</span>
-                </a>
-            </nav>
-        </div>
-    </main>
+    <div class="page-shell">
+        <div class="center-stack">
+            <main id="main-content" class="hero">
+                <div class="hero-inner">
+                    <h1 class="name">
+                        <span class="name-line"><span class="name-word" style="--delay: 40ms">Guilherme</span></span>
+                        <span class="name-line"><span class="name-word is-accent-foil" style="--delay: 130ms">Frantz</span></span>
+                    </h1>
 
-    <section class="path reveal" style="--delay: 140ms" aria-labelledby="path-heading">
-        <h2 id="path-heading" class="path-label">My path</h2>
+                    <p class="subtitle reveal" style="--delay: 220ms">
+                        <span class="highlight">Software Engineer</span>
+                        <span class="sep" aria-hidden="true">·</span>
+                        Health Tech
+                    </p>
 
-        <ol class="path-list">
-            <li class="path-item is-current" data-company="quidgest">
-                <span class="path-bar" aria-hidden="true"></span>
-                <a class="path-link" href="https://quidgest.com" target="_blank" rel="noopener noreferrer" aria-label="Software Engineer at Quidgest (current)">
-                    <span class="path-logo">
-                        <img src="assets/quidgest.png" alt="Quidgest" width="24" height="24" loading="eager">
-                    </span>
-                    <span class="path-text">
-                        <span class="path-company">
-                            Quidgest
-                            <span class="path-badge">now</span>
-                        </span>
-                        <span class="path-title">Software Engineer</span>
-                    </span>
-                </a>
-            </li>
+                    <nav class="actions reveal" style="--delay: 300ms" aria-label="Social links">
+                        <a
+                            class="btn"
+                            href="https://github.com/GuiFrantz"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-magnetic
+                            data-tone="github"
+                            data-signal="GITHUB"
+                        >
+                            <span class="btn-shine" aria-hidden="true"></span>
+                            <span class="btn-inner">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                                </svg>
+                                <span>GitHub<span class="sr-only"> (opens in a new tab)</span></span>
+                                <span class="btn-arrow-box" aria-hidden="true">
+                                    <span class="arrow-out">↗</span>
+                                    <span class="arrow-in">↗</span>
+                                </span>
+                            </span>
+                        </a>
 
-            <li class="path-item" data-company="sword">
-                <span class="path-bar" aria-hidden="true"></span>
-                <a class="path-link" href="https://swordhealth.com" target="_blank" rel="noopener noreferrer" aria-label="Software Engineer Intern at Sword Health">
-                    <span class="path-logo">
-                        <img src="assets/sword.png" alt="Sword Health" width="24" height="24" loading="eager">
-                    </span>
-                    <span class="path-text">
-                        <span class="path-company">Sword Health</span>
-                        <span class="path-title">Software Engineer</span>
-                        <span class="path-sub">Intern</span>
-                    </span>
-                </a>
-            </li>
-
-            <li class="path-item" data-company="promptly">
-                <span class="path-bar" aria-hidden="true"></span>
-                <a class="path-link" href="https://promptlyhealth.com" target="_blank" rel="noopener noreferrer" aria-label="Software Engineer Intern at Promptly Health">
-                    <span class="path-logo">
-                        <img src="assets/promptly.jpg" alt="Promptly Health" width="24" height="24" loading="eager">
-                    </span>
-                    <span class="path-text">
-                        <span class="path-company">Promptly Health</span>
-                        <span class="path-title">Software Engineer</span>
-                        <span class="path-sub">Intern</span>
-                    </span>
-                </a>
-            </li>
-
-            <li class="path-item is-edu">
-                <span class="path-bar" aria-hidden="true"></span>
-                <div class="path-link">
-                    <span class="path-text">
-                        <span class="path-company">BSc in Computer Engineering</span>
-                    </span>
+                        <a
+                            class="btn btn-accent"
+                            href="https://linkedin.com/in/guilhermegfrantz"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-magnetic
+                            data-tone="linkedin"
+                            data-signal="LINKEDIN"
+                        >
+                            <span class="btn-shine" aria-hidden="true"></span>
+                            <span class="btn-inner">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                                </svg>
+                                <span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span>
+                                <span class="btn-arrow-box" aria-hidden="true">
+                                    <span class="arrow-out">↗</span>
+                                    <span class="arrow-in">↗</span>
+                                </span>
+                            </span>
+                        </a>
+                    </nav>
                 </div>
-            </li>
-        </ol>
-    </section>
+            </main>
 
-    <footer class="footer reveal" style="--delay: 220ms">
-        <p>© <span id="year">2026</span> Guilherme Frantz</p>
-    </footer>
+            <section class="path reveal" style="--delay: 400ms" aria-labelledby="path-heading">
+                <div class="path-frame">
+                    <span class="corner tl" aria-hidden="true"></span>
+                    <span class="corner tr" aria-hidden="true"></span>
+                    <span class="corner bl" aria-hidden="true"></span>
+                    <span class="corner br" aria-hidden="true"></span>
 
-    <script>
-        var yearEl = document.getElementById("year");
-        if (yearEl) yearEl.textContent = new Date().getFullYear();
-    </script>
+                    <div class="path-header">
+                        <h2 id="path-heading" class="path-label">My path</h2>
+                        <span class="path-rule" aria-hidden="true"></span>
+                    </div>
+
+                    <ol class="path-list">
+                        <li class="path-item is-current" data-company="quidgest" data-tone="quidgest" data-signal="QUIDGEST">
+                            <span class="path-bar" aria-hidden="true"></span>
+                            <a class="path-link" href="https://quidgest.com" target="_blank" rel="noopener noreferrer" aria-label="Software Engineer at Quidgest (current, opens in a new tab)">
+                                <span class="row-shine" aria-hidden="true"></span>
+                                <span class="path-logo" data-tilt>
+                                    <img src="assets/quidgest.svg" alt="Quidgest" width="26" height="26" loading="eager" decoding="async">
+                                </span>
+                                <span class="path-text">
+                                    <span class="path-company">
+                                        Quidgest
+                                        <span class="path-badge">
+                                            <span class="beacon" aria-hidden="true">
+                                                <span class="beacon-ring"></span>
+                                                <span class="beacon-core"></span>
+                                            </span>
+                                            current
+                                        </span>
+                                    </span>
+                                    <span class="path-title">Software Engineer</span>
+                                </span>
+                                <span class="path-arrow-box" aria-hidden="true">
+                                    <span class="arrow-out">↗</span>
+                                    <span class="arrow-in">↗</span>
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="path-item" data-company="sword" data-tone="sword" data-signal="SWORD HEALTH">
+                            <span class="path-bar" aria-hidden="true"></span>
+                            <a class="path-link" href="https://swordhealth.com" target="_blank" rel="noopener noreferrer" aria-label="Software Engineer Intern at Sword Health (opens in a new tab)">
+                                <span class="row-shine" aria-hidden="true"></span>
+                                <span class="path-logo" data-tilt>
+                                    <img src="assets/sword.svg" alt="Sword Health" width="22" height="22" loading="eager" decoding="async">
+                                </span>
+                                <span class="path-text">
+                                    <span class="path-company">Sword Health</span>
+                                    <span class="path-title">Software Engineer</span>
+                                    <span class="path-sub">Intern</span>
+                                </span>
+                                <span class="path-arrow-box" aria-hidden="true">
+                                    <span class="arrow-out">↗</span>
+                                    <span class="arrow-in">↗</span>
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="path-item" data-company="promptly" data-tone="promptly" data-signal="PROMPTLY HEALTH">
+                            <span class="path-bar" aria-hidden="true"></span>
+                            <a class="path-link" href="https://promptlyhealth.com" target="_blank" rel="noopener noreferrer" aria-label="Software Engineer Intern at Promptly Health (opens in a new tab)">
+                                <span class="row-shine" aria-hidden="true"></span>
+                                <span class="path-logo" data-tilt>
+                                    <img src="assets/promptly.svg" alt="Promptly Health" width="22" height="22" loading="eager" decoding="async">
+                                </span>
+                                <span class="path-text">
+                                    <span class="path-company">Promptly Health</span>
+                                    <span class="path-title">Software Engineer</span>
+                                    <span class="path-sub">Intern</span>
+                                </span>
+                                <span class="path-arrow-box" aria-hidden="true">
+                                    <span class="arrow-out">↗</span>
+                                    <span class="arrow-in">↗</span>
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="path-item is-edu">
+                            <span class="path-bar" aria-hidden="true"></span>
+                            <div class="path-link">
+                                <span class="path-text">
+                                    <span class="path-company">BSc in Computer Engineering</span>
+                                </span>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer reveal-chrome" style="--delay: 480ms">
+            <span class="telemetry" aria-hidden="true">
+                <span class="telemetry-dot"></span>
+                <span id="signal-state">IDLE</span>
+                <span class="telemetry-sep">·</span>
+                <span id="coords">0000 / 0000</span>
+            </span>
+
+            <p class="copyright">© <span id="year">2027</span> Guilherme Frantz</p>
+        </footer>
+    </div>
+
+    <script type="module" src="main.js"></script>
 </body>
 </html>
